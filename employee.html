@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+<button class="logout-btn" onclick="logout()">Logout</button>
+<div id="profile" class="profile"></div>
+
+  <!-- Employee Info -->
+  <div id="profile" class="profile"></div>
+
+  <!-- Leave Balance -->
+  <div id="balance" class="balance"></div>
+
+  <h2>Apply Leave</h2>
+ 
+
+
+
+  <select id="type">
+  <option value="">Select Leave Type</option>
+  <option value="sick">Sick</option>
+  <option value="casual">Casual</option>
+  <option value="vacation">Vacation</option>
+</select>
+
+  <input id="start" type="date">
+  <input id="end" type="date">
+  <input id="reason" placeholder="Reason">
+
+  <button type="button" onclick="applyLeave()">Apply</button>
+  <p id="msg"></p>
+ <button type="button" onclick="toggleHistory()">View History</button>
+
+<div id="historySection" style="display:none; margin-top:15px;">
+  <table border="1" width="100%">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>From</th>
+        <th>To</th>
+        <th>Reason</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="historyBody"></tbody>
+  </table>
+</div>
+<button onclick="window.location.href='/leave-calendar.html'">
+  View Leave Calendar
+</button>
+
+<script src="js/employee.js"></script>
+</body>
+</html>

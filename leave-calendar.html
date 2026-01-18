@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leave Calendar</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-top: 20px;
+    }
+
+    .day {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+
+    .leave {
+      background: #28a745;
+      color: white;
+      font-weight: bold;
+    }
+
+    .header {
+      font-weight: bold;
+      background: #f0f0f0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <button class="logout-btn" onclick="logout()">Logout</button>
+
+  <h2>My Leave Calendar</h2>
+
+  <div id="monthYear"></div>
+  <div class="calendar" id="calendar"></div>
+
+  <br>
+  <button onclick="window.location.href='/employee.html'">
+    Back to Dashboard
+  </button>
+</div>
+
+<script src="js/leaveCalendar.js"></script>
+</body>
+</html>

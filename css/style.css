@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f8;
+  margin: 0;
+  padding: 0;
+}
+.badge {
+  padding: 4px 8px;
+  border-radius: 5px;
+  font-weight: bold;
+  color: white;
+}
+
+.badge.pending {
+  background-color: #f0ad4e;
+}
+
+.badge.approved {
+  background-color: #28a745;
+}
+
+.badge.rejected {
+  background-color: #dc3545;
+}
+
+.container {
+  max-width: 900px;
+  margin: 80px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+}
+
+input, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+button {
+  background: #007bff;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+.list {
+  max-width: 700px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+}
+
+.list li {
+  margin-bottom: 10px;
+}
+.logout-btn {
+  width: 100%;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.status {
+  font-weight: bold;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.status.pending {
+  color: #856404;
+  background: #fff3cd;
+}
+
+.status.approved {
+  color: #155724;
+  background: #d4edda;
+}
+
+.status.rejected {
+  color: #721c24;
+  background: #f8d7da;
+}
+
+
+@media (max-width: 600px) {
+  .container, .list {
+    margin: 20px;
+  }
+}
