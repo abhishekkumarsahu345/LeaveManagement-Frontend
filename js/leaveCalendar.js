@@ -1,4 +1,4 @@
-/* ================= AUTH ================= */
+
 if (!localStorage.getItem("userId")) {
   window.location.href = "/login.html";
 }
@@ -8,7 +8,7 @@ function logout() {
   window.location.href = "/login.html";
 }
 
-/* ================= CALENDAR ================= */
+
 const calendar = document.getElementById("calendar");
 const monthYear = document.getElementById("monthYear");
 
@@ -24,7 +24,7 @@ monthYear.innerText = today.toLocaleString("default", {
 const firstDay = new Date(year, month, 1).getDay();
 const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-/* Week headers */
+
 ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d => {
   const div = document.createElement("div");
   div.className = "day header";
@@ -32,12 +32,12 @@ const daysInMonth = new Date(year, month + 1, 0).getDate();
   calendar.appendChild(div);
 });
 
-/* Empty cells */
+
 for (let i = 0; i < firstDay; i++) {
   calendar.appendChild(document.createElement("div"));
 }
 
-/* Fetch approved leaves */
+
 fetch("/leave/calendar", {
   headers: {
     "x-user-id": localStorage.getItem("userId"),

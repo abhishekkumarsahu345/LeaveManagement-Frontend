@@ -1,17 +1,17 @@
 console.log("employee.js loaded");
 
-/* ================= AUTH GUARD ================= */
+
 if (!localStorage.getItem("userId")) {
   window.location.href = "/login.html";
 }
 
-/* ================= LOGOUT ================= */
+
 function logout() {
   localStorage.clear();
   window.location.href = "/login.html";
 }
 
-/* ================= APPLY LEAVE ================= */
+
 async function applyLeave() {
   msg.innerText = "";
 
@@ -47,7 +47,7 @@ async function applyLeave() {
   }
 }
 
-/* ================= PROFILE ================= */
+
 async function loadProfile() {
   const res = await fetch("/employee/profile", {
     headers: {
@@ -64,7 +64,7 @@ async function loadProfile() {
   `;
 }
 
-/* ================= BALANCE ================= */
+
 async function loadBalance() {
   const res = await fetch("/leave/balance", {
     headers: {
@@ -81,7 +81,7 @@ async function loadBalance() {
   `;
 }
 
-/* ================= HISTORY ================= */
+
 let historyVisible = false;
 
 async function toggleHistory() {
@@ -129,6 +129,6 @@ async function toggleHistory() {
   historyVisible = true;
 }
 
-/* ================= INIT ================= */
+
 loadProfile();
 loadBalance();

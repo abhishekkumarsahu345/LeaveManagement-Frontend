@@ -1,4 +1,3 @@
-// 🔐 Protect page
 if (
   !localStorage.getItem("userId") ||
   localStorage.getItem("role") !== "manager"
@@ -6,13 +5,11 @@ if (
   window.location.href = "/login.html";
 }
 
-/* ================= LOGOUT ================= */
 function logout() {
   localStorage.clear();
   window.location.href = "/login.html";
 }
 
-/* ================= LOAD MANAGER PROFILE ================= */
 async function loadProfile() {
   const res = await fetch("/manager/profile", {
     headers: {
@@ -30,7 +27,6 @@ async function loadProfile() {
   `;
 }
 
-/* ================= LOAD REQUESTS ================= */
 async function loadRequests() {
   const res = await fetch("/manager/requests", {
     headers: {
@@ -77,7 +73,6 @@ async function loadRequests() {
   });
 }
 
-/* ================= APPROVE ================= */
 async function approve(id) {
   const comment = document.getElementById("c" + id).value || "";
 
@@ -98,11 +93,10 @@ async function approve(id) {
     return;
   }
 
-  alert("✅ Leave approved successfully");
-  loadRequests(); // approved request disappears (correct)
+  alert("Leave approved successfully");
+  loadRequests();
 }
 
-/* ================= REJECT ================= */
 async function reject(id) {
   const comment = document.getElementById("c" + id).value || "";
 
@@ -123,10 +117,9 @@ async function reject(id) {
     return;
   }
 
-  alert("❌ Leave rejected");
+  alert("Leave rejected");
   loadRequests();
 }
 
-/* ================= INIT ================= */
 loadProfile();
 loadRequests();
